@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 133">
+<defs>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d8823b"/><stop offset=".16" stop-color="#a95120"/><stop offset=".68" stop-color="#85421f"/><stop offset="1" stop-color="#6d3018"/></linearGradient>
+ <linearGradient id="rim" x2=".15" y2="1"><stop stop-color="#ffd68b"/><stop offset=".25" stop-color="#feb853"/><stop offset="1" stop-color="#be621f"/></linearGradient>
+ <linearGradient id="leaf" x1="0" x2=".15" y2="1"><stop stop-color="#e0fa66"/><stop offset=".55" stop-color="#84c32b"/><stop offset="1" stop-color="#2f8e29"/></linearGradient>
+ <g id="rope">
+ <rect x="52" y="-10" width="14" height="57" rx="5" fill="#c18346" stroke="#442719" stroke-width="4"/>
+ <path d="M53 8l12-6M53 20l12-6M53 32l12-6" stroke="#724022" fill="none" stroke-width="4"/>
+ <path d="M54 4l10-5M54 16l10-5M54 28l10-5" stroke="#f8c36c" stroke-width="3"/>
+ </g>
+ <g id="sprig" stroke="#28491c" stroke-linejoin="round">
+ <path d="M37 70Q5 72 4 39Q37 37 37 70Z" fill="url(#leaf)" stroke-width="3"/>
+ <path d="M39 74Q19 53 40 25Q60 51 39 74Z" fill="url(#leaf)" stroke-width="3"/>
+ <path d="M38 70Q13 61 2 83Q26 91 38 70Z" fill="url(#leaf)" stroke-width="3"/>
+ <path d="M12 46l24 23 5-32M14 79l20-9" stroke="#589024" fill="none" stroke-width="2"/>
+ <circle cx="39" cy="72" r="7" fill="#ffe353" stroke="#743312" stroke-width="2.8"/>
+ </g>
+</defs>
+<use href="#rope"/><use href="#rope" x="202"/>
+<path d="M30 46L45 31Q160 24 274 31L290 46L287 75L280 79L288 83L286 103L273 116Q160 129 45 116L32 104L31 87L38 82L31 78Z" fill="#64351b" stroke="#3c251c" stroke-width="6" stroke-linejoin="round"/>
+<path d="M30 41L44 28Q160 20 275 28L290 41L287 69L281 73L288 77L286 97L273 110Q160 124 45 110L32 98L31 81L38 76L31 72Z" fill="url(#rim)" stroke="#492612" stroke-width="4" stroke-linejoin="round"/>
+<path d="M39 46L48 36Q158 29 270 36L281 46L279 93L269 102Q160 114 50 102L40 94Z" fill="url(#wood)" stroke="#7a3716" stroke-width="3"/>
+<path d="M50 31Q160 24 269 31" stroke="#ffdd96" stroke-linecap="round" stroke-width="3" fill="none"/>
+<g fill="none" stroke="#682f18" stroke-width="2.4" opacity=".5">
+<path d="M41 52Q57 42 123 43M196 43Q251 47 280 52M48 97Q91 92 120 101M187 102Q242 94 270 96M56 67Q80 61 96 63M228 63Q260 61 271 66"/>
+</g>
+<use href="#sprig"/><use href="#sprig" transform="translate(320 0) scale(-1 1)"/>
+</svg>

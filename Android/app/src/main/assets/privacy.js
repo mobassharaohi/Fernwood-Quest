@@ -1,0 +1,6 @@
+export const policy = [
+  ["Fernwood Quest for Android is developed by Mobasshara Mostafiz. This privacy policy applies to the offline Android game.", "Fernwood Quest-এর Android সংস্করণ তৈরি করেছেন Mobasshara Mostafiz। এই গোপনীয়তা নীতি অফলাইন Android গেমের জন্য প্রযোজ্য।"],
+  ["The game does not require an account. It has no ads, analytics, location tracking or real-money purchases. The app has no internet permission. It does not collect or share personal data.", "গেমে কোনো অ্যাকাউন্ট, বিজ্ঞাপন, অ্যানালিটিক্স, অবস্থান শনাক্তকরণ বা আসল টাকায় কেনাকাটা নেই। অ্যাপের ইন্টারনেট ব্যবহারের অনুমতি নেই। এটি ব্যক্তিগত তথ্য সংগ্রহ বা শেয়ার করে না।"],
+  ["Your device saves your coin balance, characters, level records, daily reward history and settings in private app storage. This information stays on the device. Clear the app’s storage in Android Settings or uninstall the game to erase it. This also removes unlocked characters.", "কয়েন, চরিত্র, লেভেলের রেকর্ড, দৈনিক পুরস্কারের হিসাব আর সেটিংস এই ডিভাইসেই থাকে। সব মুছতে Android Settings থেকে অ্যাপের স্টোরেজ পরিষ্কার করো অথবা গেমটি আনইনস্টল করো। আনলক করা চরিত্রগুলোও মুছে যাবে।"],
+  ["For privacy questions, use the developer contact in App support on the Fernwood Quest Google Play listing.", "গোপনীয়তা নিয়ে প্রশ্ন থাকলে Google Play-এ Fernwood Quest-এর App support অংশে দেওয়া ঠিকানায় যোগাযোগ করো।"]
+];

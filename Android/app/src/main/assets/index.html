@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c3736">
+<title>Fernwood Quest</title>
+<meta name="author" content="Mobasshara Mostafiz">
+<meta name="description" content="Jump across twenty woodland trails and use your gold coins to unlock new friends. Developed by Mobasshara Mostafiz.">
+<link rel="icon" href="./art/idle.webp">
+<link rel="preload" as="image" href="./art/home.webp" media="(orientation:portrait)">
+<link rel="preload" as="image" href="./art/wide.webp" media="(orientation:landscape)">
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="game">
+  <canvas id="scene" aria-label="Fernwood Quest. Collect coins and reach the treasure chest. Move with the left and right arrow keys, jump with Space, and pause with P."></canvas>
+  <header id="hud">
+    <div id="stats">
+      <div id="lives" class="well" role="img" aria-label="3 lives">
+        <img src="art/heart.svg" alt=""><img src="art/heart.svg" alt=""><img src="art/heart.svg" alt="">
+      </div>
+      <div id="coins" class="well" aria-live="polite"><img src="art/coin.svg" alt="Coins"><strong id="score">0</strong><span>/</span><b id="total">39</b></div>
+    </div>
+    <div id="stage">
+      <div id="number">LEVEL 1</div>
+      <h1 id="name">Sunlit Grove</h1>
+    </div>
+    <div id="tools">
+      <button id="shop" class="well" aria-label="Character shop">
+        <img src="art/shop.svg" alt=""><span><b id="shopLabel">Shop</b><span><img src="art/coin.svg" alt=""><strong id="cash">0</strong></span></span>
+      </button>
+      <button id="sound" class="round" aria-label="Mute sound" title="Mute sound">
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 11h5l7-6q2-1 2 1v20q0 2-2 1l-7-6H4q-2 0-2-2v-6q0-2 2-2Z"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="waves" d="M22 11Q26 16 22 21 M26 7Q34 16 26 25"/><path class="cross" d="M22 12L30 20 M30 12L22 20"/></g></svg>
+      </button>
+      <button id="pause" class="round" title="Pause (P)" aria-label="Pause">
+        <svg viewBox="0 0 32 32" fill="currentColor"><rect x="5" y="4" width="8" height="24" rx="2.5"/><rect x="19" y="4" width="8" height="24" rx="2.5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="boosts">
+    <div id="magnet" hidden><img src="art/magnet.svg" alt=""><span></span></div>
+    <div id="guard" hidden><img src="art/guard.svg" alt=""><span></span></div>
+    <div id="double" hidden><img src="art/double.svg" alt=""><span></span></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="tips">
+    <div><kbd>←</kbd><kbd>→</kbd><span id="moveText">Move</span></div>
+    <div><kbd class="space">Space</kbd><span id="jumpText">Jump</span></div>
+    <div><kbd>×2</kbd><span id="doubleText">Double jump</span></div>
+  </div>
+  <nav id="touch" aria-label="Movement controls">
+    <button id="left" aria-label="Move left"><svg viewBox="0 0 44 44"><path d="M29 8L14 22 29 36"/></svg></button>
+    <button id="right" aria-label="Move right"><svg viewBox="0 0 44 44"><path d="M15 8L30 22 15 36"/></svg></button>
+    <button id="jump" aria-label="Jump"><svg viewBox="0 0 44 44"><path d="M7 27L22 12 37 27M22 13V37"/></svg></button>
+  </nav>
+  <section id="home" hidden aria-label="Fernwood Quest">
+    <div class="rays"></div>
+    <div id="homeTop">
+      <div class="well"><img alt="Coins" src="art/coin.svg"><strong id="purse"></strong></div>
+      <button class="round" id="gear" aria-label="Settings"><img src="art/gear.svg" alt=""></button>
+    </div>
+    <div id="homeMenu">
+      <button id="go"><svg viewBox="0 0 28 32"><path fill="#fffbe2" stroke="#8d4b10" stroke-width="2" d="M3 5Q3 1 8 3L24 13Q28 16 24 19L8 29Q3 31 3 27Z"/></svg><span><b id="playText">Play</b><small id="next"></small></span></button>
+      <nav id="links">
+        <button id="trails"><img src="art/map.svg" alt=""><span></span></button>
+        <button id="friends"><img id="buddy" src="art/idle.webp" alt=""><span></span></button>
+        <button id="dailyBtn"><img src="art/gift.svg" alt=""><span></span><i hidden></i></button>
+      </nav>
+    </div>
+    <div class="byline">Developed by Mobasshara Mostafiz</div>
+  </section>
+  <div id="veil" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="caption">
+      <button id="close" aria-label="Back"><svg viewBox="0 0 30 30"><path d="M7 7L23 23M23 7L7 23" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></button>
+      <div id="sub">Fernwood Quest</div>
+      <h2 id="caption">Paused</h2>
+      <div id="medals"></div>
+      <div id="reward" hidden><img src="art/coin.svg" alt=""><b></b></div>
+      <p id="detail"></p>
+      <div id="select" hidden></div>
+      <div id="gifts" hidden></div>
+      <div id="settings" hidden>
+        <label><span id="bgm"></span><input id="music" type="range" min="0" max="100" step="5"><output id="musicValue"></output></label>
+        <label><span id="sfx"></span><input id="effects" type="range" min="0" max="100" step="5"><output id="effectsValue"></output></label>
+        <label><span id="motion"></span><input type="checkbox" id="still"></label>
+        <label><span id="buttons"></span><input type="checkbox" id="large"></label>
+        <div id="prefs">
+          <button id="language">বাংলা</button>
+          <button id="vol">Sound on</button>
+          <button id="how"></button>
+          <button id="privacy">Privacy</button>
+        </div>
+      </div>
+      <div id="guide" hidden></div>
+      <div id="store" hidden>
+        <div id="balance"><img src="art/coin.svg" alt=""><strong id="bank"></strong><span id="coinUnit"></span></div>
+        <div id="shelf"></div>
+        <nav id="shopPages"><button id="prevPage">❮</button><span id="pageNo"></span><button id="nextPage">❯</button></nav>
+        <div id="notice" role="status"></div>
+      </div>
+      <div id="privacyText" hidden></div>
+      <div id="actions">
+        <button class="primary" id="mainBtn">Resume</button>
+        <button id="again">Restart level</button>
+        <button id="mapBtn">Levels</button>
+        <button id="shopBtn"><img src="art/shop.svg" alt=""><span>Shop</span></button>
+      </div>
+      <div id="return"><button id="house">Home</button><button id="options">Settings</button></div>
+      <div class="credit">Developed by Mobasshara Mostafiz</div>
+    </section>
+  </div>
+  <div id="load"><img src="art/idle.webp" alt=""><span>Fernwood Quest</span><small class="credit">Developed by Mobasshara Mostafiz</small></div>
+</main>
+<script type="module" src="./play.js"></script>
+</body>
+</html>

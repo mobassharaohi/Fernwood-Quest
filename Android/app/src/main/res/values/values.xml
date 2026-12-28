@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Fernwood Quest</string>
+    <color name="forest">#113836</color>
+    <style name="GameTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/forest</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#FFDB80</item>
+    </style>
+</resources>

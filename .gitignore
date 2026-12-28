@@ -1,0 +1,24 @@
+# Local settings and credentials
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+*.properties.local
+# Build output
+.gradle/
+.idea/
+build/
+*.apk
+*.aab
+*.idsig
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
